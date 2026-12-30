@@ -1,0 +1,5037 @@
+
+/* =================================
+   DREAMVERSE — NAVIGATION
+================================= */
+
+#moshi-nav {
+    --nav-bg: rgba(13, 10, 25, .88);
+    --nav-text: #f9f2ff;
+    --nav-muted: #cbb1df;
+    --nav-border: rgba(210, 180, 240, .18);
+    --nav-hover: rgba(190, 150, 230, .12);
+
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+
+    background: var(--nav-bg);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    border-bottom: 1px solid var(--nav-border);
+    color: var(--nav-text);
+
+    font-family: 'Noto Sans Thai', sans-serif;
+    transition: background .5s, color .5s;
+}
+
+#moshi-nav * {
+    box-sizing: border-box;
+}
+
+/* DAY MODE */
+
+html[data-moshi-theme="day"] #moshi-nav {
+    --nav-bg: rgba(249, 239, 248, .92);
+    --nav-text: #493052;
+    --nav-muted: #795c88;
+    --nav-border: rgba(130, 90, 160, .20);
+    --nav-hover: rgba(150, 100, 180, .10);
+}
+
+/* ADMIN BAR */
+
+body.admin-bar #moshi-nav {
+    top: 32px;
+}
+
+/* ELEMENTOR EDITOR */
+
+body.elementor-editor-active #moshi-nav {
+    position: relative;
+    top: 0;
+}
+
+#moshi-nav-space {
+    height: 82px;
+}
+
+body.elementor-editor-active #moshi-nav-space {
+    display: none;
+}
+
+/* MAIN LAYOUT */
+
+#moshi-nav .moshi-nav-inner {
+    width: min(1600px, 100%);
+    min-height: 82px;
+    margin: auto;
+    padding: 12px 3%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* LOGO */
+
+#moshi-nav .moshi-logo {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: var(--nav-text);
+}
+
+#moshi-nav .moshi-logo-main {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.3;
+}
+
+#moshi-nav .moshi-logo-sub {
+    font-size: 8px;
+    letter-spacing: 4.5px;
+    color: var(--nav-muted);
+    margin-top: 5px;
+}
+
+/* NAVIGATION LINKS */
+
+#moshi-nav .moshi-menu {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.7vw, 28px);
+}
+
+#moshi-nav .moshi-menu a {
+    position: relative;
+    color: var(--nav-text);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    padding: 10px 0;
+    transition: color .3s;
+}
+
+#moshi-nav .moshi-menu a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 0;
+    height: 1px;
+    background: var(--nav-muted);
+    transform: translateX(-50%);
+    transition: width .3s;
+}
+
+#moshi-nav .moshi-menu a:hover::after,
+#moshi-nav .moshi-menu a.active::after {
+    width: 100%;
+}
+
+#moshi-nav .moshi-menu a:hover {
+    color: var(--nav-muted);
+}
+
+/* RIGHT SIDE */
+
+#moshi-nav .moshi-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* SEARCH BAR */
+
+#moshi-nav .moshi-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: clamp(150px, 16vw, 250px);
+    height: 40px;
+
+    padding: 0 14px;
+    margin: 0;
+
+    border: 1px solid var(--nav-border);
+    border-radius: 50px;
+    background: var(--nav-hover);
+
+    transition: border-color .3s, box-shadow .3s;
+}
+
+#moshi-nav .moshi-search:focus-within {
+    border-color: #b18bcf;
+    box-shadow: 0 0 15px #b18bcf22;
+}
+
+#moshi-nav .moshi-search input {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: var(--nav-text);
+    font-family: inherit;
+    font-size: 12px;
+}
+
+#moshi-nav .moshi-search input::placeholder {
+    color: var(--nav-muted);
+    opacity: .85;
+}
+
+#moshi-nav svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* BUTTON RESET */
+
+#moshi-nav button {
+    border: none;
+    background: transparent;
+    color: var(--nav-text);
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+#moshi-nav button:focus-visible,
+#moshi-nav a:focus-visible {
+    outline: 2px solid #b18bcf;
+    outline-offset: 4px;
+}
+
+/* DAY / NIGHT SWITCH */
+
+#moshi-nav .moshi-mode-switch {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    padding: 4px;
+    border: 1px solid var(--nav-border);
+    border-radius: 50px;
+}
+
+#moshi-nav .moshi-mode-switch button {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--nav-muted);
+    transition: background .3s, color .3s;
+}
+
+#moshi-nav .moshi-mode-switch button.active {
+    background: #dfc5ef;
+    color: #493052;
+}
+
+#moshi-nav .moshi-mode-switch svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* WISHLIST */
+
+#moshi-nav .moshi-wishlist {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    transition: background .3s;
+}
+
+#moshi-nav .moshi-wishlist:hover {
+    background: var(--nav-hover);
+}
+
+#moshi-nav .moshi-wishlist-count {
+    position: absolute;
+    top: 0;
+    right: -2px;
+
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50px;
+    background: #dfc5ef;
+    color: #493052;
+    font-size: 9px;
+}
+
+/* MOBILE MENU BUTTON */
+
+#moshi-nav .moshi-hamburger {
+    display: none;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+}
+
+#moshi-nav .moshi-mobile-menu {
+    display: none;
+}
+
+#moshi-nav .moshi-mobile-menu[hidden] {
+    display: none !important;
+}
+
+/* NOTIFICATION */
+
+#moshi-nav .moshi-nav-toast {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 20px;
+
+    max-width: calc(100vw - 40px);
+    padding: 12px 20px;
+
+    border: 1px solid var(--nav-border);
+    border-radius: 14px;
+    background: var(--nav-bg);
+    color: var(--nav-text);
+    font-size: 12px;
+    box-shadow: 0 8px 30px #0002;
+}
+
+#moshi-nav .moshi-nav-toast[hidden] {
+    display: none;
+}
+
+/* HIDE OLD THEME SWITCH */
+
+html.moshi-nav-ready
+#moshi-universe .moshi-theme-switch {
+    display: none !important;
+}
+
+/* SCROLL POSITION */
+
+#moshi-universe,
+#moshi-products,
+#moshi-about,
+#moshi-services,
+#moshi-stores,
+#moshi-contact {
+    scroll-margin-top: 115px;
+}
+
+/* TABLET */
+
+@media (max-width: 1200px) {
+
+    #moshi-nav .moshi-menu {
+        display: none;
+    }
+
+    #moshi-nav .moshi-hamburger {
+        display: grid;
+    }
+
+    #moshi-nav .moshi-search {
+        width: min(32vw, 300px);
+    }
+
+    #moshi-nav .moshi-mobile-menu:not([hidden]) {
+        display: grid;
+        gap: 4px;
+        padding: 15px 5% 25px;
+        border-top: 1px solid var(--nav-border);
+    }
+
+    #moshi-nav .moshi-mobile-menu a {
+        color: var(--nav-text);
+        text-decoration: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    #moshi-nav .moshi-mobile-menu a:hover {
+        background: var(--nav-hover);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    #moshi-nav .moshi-nav-inner {
+        min-height: 110px;
+        padding: 12px 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    #moshi-nav .moshi-logo-main {
+        font-size: 17px;
+        letter-spacing: .8px;
+    }
+
+    #moshi-nav .moshi-logo-sub {
+        font-size: 7px;
+        letter-spacing: 3px;
+    }
+
+    #moshi-nav .moshi-nav-actions {
+        display: contents;
+    }
+
+    #moshi-nav .moshi-search {
+        order: 5;
+        width: 100%;
+        height: 36px;
+    }
+
+    #moshi-nav .moshi-mode-switch {
+        margin-left: auto;
+    }
+
+    #moshi-nav .moshi-mode-switch button {
+        width: 25px;
+        height: 25px;
+    }
+
+    #moshi-nav .moshi-wishlist {
+        width: 26px;
+    }
+
+    #moshi-nav .moshi-hamburger {
+        width: 26px;
+    }
+
+    #moshi-nav-space {
+        height: 110px;
+    }
+
+    #moshi-universe .moshi-heading {
+        padding-top: 35px;
+    }
+
+    #moshi-universe,
+    #moshi-products,
+    #moshi-about,
+    #moshi-services,
+    #moshi-stores,
+    #moshi-contact {
+        scroll-margin-top: 145px;
+    }
+}
+
+@media (max-width: 782px) {
+    body.admin-bar #moshi-nav {
+        top: 46px;
+    }
+
+    body.elementor-editor-active #moshi-nav {
+        top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #moshi-nav,
+    #moshi-nav * {
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   DREAMVERSE V4
+   COMPLETE DAY & NIGHT MASTER LAYOUT
+========================================== */
+
+html {
+    scroll-behavior: smooth;
+    background: #090715;
+}
+
+body {
+    margin: 0 !important;
+    overflow-x: hidden;
+    background: #090715 !important;
+}
+
+html[data-moshi-theme="day"],
+html[data-moshi-theme="day"] body {
+    background: #f5eafa !important;
+}
+
+/* ELEMENTOR LAYOUT */
+
+.e-con:has(#moshi-nav),
+.e-con:has(#moshi-universe),
+.e-con:has(#moshi-products),
+.e-con:has(#moshi-about) {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+}
+
+.elementor-widget-html:has(#moshi-nav),
+.elementor-widget-html:has(#moshi-universe),
+.elementor-widget-html:has(#moshi-products),
+.elementor-widget-html:has(#moshi-about) {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* NAVIGATION */
+
+#moshi-nav {
+    width: 100% !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+    backdrop-filter: blur(20px);
+    background: rgba(16,13,28,.96) !important;
+    border-bottom: 1px solid #d5a9f333;
+}
+
+#moshi-nav .moshi-nav-inner,
+#moshi-nav .dream-nav-content {
+    width: 100% !important;
+    max-width: 1600px !important;
+    margin: auto !important;
+    padding: 14px 4% !important;
+}
+
+html[data-moshi-theme="day"] #moshi-nav {
+    background: rgba(255,247,252,.94) !important;
+    border-bottom: 1px solid #ffffff !important;
+    box-shadow: 0 5px 25px #9f83b522;
+}
+
+/* ==========================================
+   SHARED UNIVERSE LAYOUT
+========================================== */
+
+#moshi-universe {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 30px 0 45px !important;
+}
+
+/* ==========================================
+   NIGHT MODE — LUXURY COSMIC DREAMVERSE
+========================================== */
+
+html:not([data-moshi-theme="day"])
+#moshi-universe {
+    --ink: #f9eaff;
+    --muted: #ddc6ef;
+    --v4-text: #f9eaff;
+    --v4-muted: #ddc6ef;
+    --v4-glass: #d6a4ff33;
+    --v4-edge: #e5bfff99;
+    --v4-highlight: #f7ddff88;
+    --v4-shadow: #100a2c88;
+    --v4-glow: #b574ed88;
+    --v4-cloud-top: #d2a9f5;
+    --v4-cloud-mid: #9670ca;
+    --v4-cloud-bottom: #39265c;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 25%,
+            #8142bc77,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 90% 50%,
+            #6244bd88,
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 50% 85%,
+            #b56ad866,
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #080719,
+            #1c1238 45%,
+            #281841 75%,
+            #090715
+        ) !important;
+}
+
+/* ==========================================
+   DAY MODE — CELESTIAL DAYDREAM
+========================================== */
+
+html[data-moshi-theme="day"]
+#moshi-universe {
+    --ink: #70517e;
+    --muted: #80648f;
+    --v4-text: #70517e;
+    --v4-muted: #80648f;
+    --v4-glass: #ffffff55;
+    --v4-edge: #ffffffee;
+    --v4-highlight: #ffffffee;
+    --v4-shadow: #9874b544;
+    --v4-glow: #ffffffbb;
+    --v4-cloud-top: #ffffff;
+    --v4-cloud-mid: #fff6fc;
+    --v4-cloud-bottom: #d9c3ec;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 5%,
+            #fff3c2,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 5% 35%,
+            #c7e5ff,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 90% 65%,
+            #ffd7e8,
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #c9e4fc,
+            #fbe2e8 45%,
+            #e0d0f5 80%,
+            #f5eafa
+        ) !important;
+}
+
+/* ==========================================
+   TYPOGRAPHY
+========================================== */
+
+#moshi-universe .moshi-heading {
+    position: relative !important;
+    z-index: 5 !important;
+    width: 94% !important;
+    max-width: 1200px !important;
+    margin: auto !important;
+    padding: 35px 15px 20px !important;
+    text-align: center !important;
+}
+
+#moshi-universe .moshi-heading h1 {
+    font-family: Georgia,serif !important;
+    font-size: clamp(36px,4.5vw,76px) !important;
+    font-weight: 400 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -1.5px !important;
+    margin: 22px 0 18px !important;
+}
+
+html:not([data-moshi-theme="day"])
+#moshi-universe .moshi-heading h1 {
+    color: #f6e0ff !important;
+    text-shadow:
+        0 0 15px #d2a0ff88,
+        0 0 35px #a66ae366 !important;
+}
+
+html[data-moshi-theme="day"]
+#moshi-universe .moshi-heading h1 {
+    color: #765184 !important;
+    background: none !important;
+    text-shadow:
+        0 2px 0 #ffffffaa,
+        0 0 25px #ffffff !important;
+}
+
+#moshi-universe .moshi-heading p,
+#moshi-universe .moshi-tagline {
+    color: var(--v4-muted) !important;
+    line-height: 1.8 !important;
+    margin: 12px auto !important;
+}
+
+#moshi-universe .moshi-tagline {
+    font-family: Georgia,serif !important;
+    font-style: italic !important;
+    font-size: clamp(14px,1.5vw,21px) !important;
+}
+
+/* ==========================================
+   REMOVE OLD DECORATIONS
+========================================== */
+
+#moshi-universe .celestial-sky,
+#moshi-universe .luxury-night-sky,
+#moshi-universe .dream-v3-sky {
+    display: none !important;
+}
+
+html[data-moshi-theme="day"]
+#moshi-universe .moshi-stars,
+
+html[data-moshi-theme="day"]
+#moshi-universe .moshi-meteor-layer {
+    display: none !important;
+}
+
+/* ==========================================
+   NEW SKY LAYERS
+========================================== */
+
+#moshi-universe .v4-sky {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+html[data-moshi-theme="day"]
+#moshi-universe .v4-day {
+    display: block !important;
+}
+
+html[data-moshi-theme="day"]
+#moshi-universe .v4-night {
+    display: none !important;
+}
+
+html:not([data-moshi-theme="day"])
+#moshi-universe .v4-day {
+    display: none !important;
+}
+
+html:not([data-moshi-theme="day"])
+#moshi-universe .v4-night {
+    display: block !important;
+}
+
+/* ==========================================
+   DAY — GOLDEN SUN
+========================================== */
+
+.v4-sun {
+    position: absolute;
+    top: 6%;
+    right: 8%;
+    width: clamp(80px,12vw,180px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 25%,
+        #ffffff,
+        #fffde5 30%,
+        #ffe8ae 75%,
+        #ffd897
+    );
+
+    box-shadow:
+        0 0 35px 15px #fff8d9,
+        0 0 100px 40px #fff3c499;
+
+    animation: v4SunPulse 7s ease-in-out infinite;
+}
+
+@keyframes v4SunPulse {
+    50% {
+        box-shadow:
+            0 0 50px 20px #fff8d9,
+            0 0 125px 50px #fff3c499;
+    }
+}
+
+/* DAY — SUNLIGHT */
+
+.v4-sunlight {
+    position: absolute;
+    inset: 0;
+
+    background: conic-gradient(
+        from 130deg at 85% 10%,
+        transparent,
+        #fff9dc55 8deg,
+        transparent 16deg,
+        #fff9dc44 24deg,
+        transparent 32deg,
+        #ffffff33 40deg,
+        transparent 48deg
+    );
+
+    opacity: .7;
+}
+
+/* DAY — RAINBOW */
+
+.v4-rainbow {
+    position: absolute;
+    top: 20%;
+    left: 7%;
+    width: 86%;
+    height: 60%;
+    border-radius: 50%;
+    border: 8px solid #f3a9ce66;
+
+    box-shadow:
+        0 0 0 9px #ffd1a655,
+        0 0 0 18px #fff0aa55,
+        0 0 0 27px #c6e8de55,
+        0 0 0 36px #b9d9f555,
+        0 0 0 45px #c7b5f244;
+
+    transform: rotate(-24deg);
+    opacity: .85;
+}
+
+/* ==========================================
+   NIGHT — NEBULA
+========================================== */
+
+.v4-nebula {
+    position: absolute;
+    width: var(--nw);
+    height: var(--nh);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 40%,
+            #d080fa88,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 70% 60%,
+            #7352cf99,
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse,
+            #db83ff44,
+            transparent 72%
+        );
+
+    filter: blur(30px);
+    transform: rotate(var(--na));
+    animation: v4Float 18s ease-in-out infinite alternate;
+}
+
+/* NIGHT — GALAXY */
+
+.v4-galaxy {
+    position: absolute;
+    top: 7%;
+    left: 2%;
+    width: clamp(150px,24vw,380px);
+    aspect-ratio: 1.7;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse,
+        #fff4ff,
+        #e5baff 5%,
+        #b86cf6 12%,
+        #7947b888 24%,
+        transparent 65%
+    );
+
+    transform: rotate(-28deg);
+    filter: drop-shadow(0 0 30px #9b54dc88);
+}
+
+.v4-galaxy::before,
+.v4-galaxy::after {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    border-radius: 50%;
+    border: 5px solid transparent;
+    border-top-color: #d8a4ff99;
+    border-bottom-color: #9258dc88;
+    filter: blur(2px);
+}
+
+.v4-galaxy::after {
+    inset: 22%;
+    transform: rotate(18deg);
+    border-top-color: #ffe2ff;
+    border-bottom-color: #d397ff;
+}
+
+/* NIGHT — SIDE PLANETS */
+
+.v4-side-planet {
+    position: absolute;
+    width: var(--ps);
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 25% 20%,
+        #e6c6ff,
+        #ac80df 22%,
+        #7146a8 45%,
+        #38235f 72%,
+        #160d30
+    );
+
+    box-shadow:
+        inset -15px -12px 30px #110a36aa,
+        inset 3px 3px 10px #e6bfff66,
+        0 0 35px #a86cf155;
+
+    animation: v4Float 9s ease-in-out infinite alternate;
+}
+
+.v4-side-planet.ringed::after {
+    content: "";
+    position: absolute;
+    inset: 34% -42%;
+    border: 5px solid #d9a9faaa;
+    border-radius: 50%;
+    transform: rotate(-28deg);
+
+    box-shadow:
+        0 0 10px #d8a4ff,
+        0 0 20px #a66ae388;
+}
+
+/* ==========================================
+   3D CLOUDS — BOTH THEMES
+========================================== */
+
+.v4-cloud {
+    position: absolute;
+    width: var(--cw);
+    height: calc(var(--cw) * .33);
+    border-radius: 100px;
+
+    background: linear-gradient(
+        180deg,
+        var(--v4-cloud-top),
+        var(--v4-cloud-mid) 45%,
+        var(--v4-cloud-bottom)
+    );
+
+    box-shadow:
+        0 18px 35px var(--v4-shadow),
+        inset 0 -7px 15px #a58bc322;
+
+    opacity: var(--co,.9);
+
+    animation:
+        v4CloudFloat
+        var(--cs,15s)
+        ease-in-out infinite alternate;
+
+    animation-delay: var(--cd,0s);
+}
+
+.v4-cloud::before,
+.v4-cloud::after,
+.v4-cloud span {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        ellipse at 30% 15%,
+        var(--v4-cloud-top),
+        var(--v4-cloud-mid) 55%,
+        var(--v4-cloud-bottom)
+    );
+}
+
+.v4-cloud::before {
+    width: 46%;
+    height: 180%;
+    left: 7%;
+    bottom: 8%;
+}
+
+.v4-cloud::after {
+    width: 48%;
+    height: 205%;
+    left: 34%;
+    bottom: 0;
+}
+
+.v4-cloud span {
+    width: 38%;
+    height: 135%;
+    left: 60%;
+    bottom: 0;
+}
+
+@keyframes v4CloudFloat {
+    from {
+        translate: -15px 0;
+    }
+    to {
+        translate: 35px -12px;
+    }
+}
+
+@keyframes v4Float {
+    from {
+        translate: 0 0;
+    }
+    to {
+        translate: 10px -15px;
+    }
+}
+
+/* ==========================================
+   NIGHT — CRYSTALS
+========================================== */
+
+.v4-crystal {
+    position: absolute;
+    width: var(--cr);
+    height: calc(var(--cr) * 1.8);
+
+    clip-path: polygon(
+        50% 0%,
+        90% 30%,
+        85% 75%,
+        50% 100%,
+        15% 75%,
+        10% 30%
+    );
+
+    background: linear-gradient(
+        110deg,
+        #f9e5ff,
+        #c89af5 23%,
+        #9b6edb 24%,
+        #e8c4ff 48%,
+        #b17ce8 49%,
+        #7043ad 80%,
+        #d4a5ff
+    );
+
+    animation: v4Float 5s ease-in-out infinite alternate;
+}
+
+/* SPARKLES */
+
+.v4-spark {
+    position: absolute;
+    color: #ffffff;
+    line-height: 1;
+
+    text-shadow:
+        0 0 8px #ffffff,
+        0 0 18px var(--v4-glow);
+
+    animation: v4Sparkle 3.5s ease-in-out infinite;
+}
+
+@keyframes v4Sparkle {
+    0%,100% {
+        opacity: .2;
+        transform: scale(.65);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* ==========================================
+   SOLAR SYSTEM
+========================================== */
+
+#moshi-universe .moshi-solar {
+    position: relative !important;
+    z-index: 3 !important;
+    width: min(1200px,94%) !important;
+    max-width: 1200px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1.65 !important;
+    margin: 25px auto 0 !important;
+}
+
+/* NIGHT ORBITS */
+
+html:not([data-moshi-theme="day"])
+#moshi-universe .moshi-orbit {
+    border: 1.5px solid #e1b2ffbb !important;
+
+    box-shadow:
+        0 0 8px #d8a4ff,
+        0 0 20px #b574ed66,
+        inset 0 0 10px #b574ed44 !important;
+
+    opacity: .95 !important;
+}
+
+/* DAY ORBITS */
+
+html[data-moshi-theme="day"]
+#moshi-universe .moshi-orbit {
+    border: 2px solid #ffffffdd !important;
+
+    box-shadow:
+        0 0 8px #ffffff,
+        0 0 20px #f9e2ff,
+        inset 0 0 10px #ffffff88 !important;
+
+    opacity: 1 !important;
+}
+
+/* ORBIT LIGHTS */
+
+#moshi-universe .moshi-orbit::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffffff;
+
+    box-shadow:
+        0 0 8px #ffffff,
+        0 0 18px var(--v4-glow);
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   CENTRAL PLANET
+========================================== */
+
+#moshi-universe .moshi-moon {
+    overflow: visible !important;
+}
+
+/* NIGHT PLANET */
+
+html:not([data-moshi-theme="day"])
+#moshi-universe .moshi-moon {
+    background: radial-gradient(
+        circle at 28% 20%,
+        #fff1ff,
+        #e2b8ff 13%,
+        #bd86ed 30%,
+        #9057cc 48%,
+        #59378e 72%,
+        #291747
+    ) !important;
+
+    box-shadow:
+        0 0 25px #dca9ffbb,
+        0 0 60px #b978f399,
+        0 0 100px #9c5ee855,
+        inset -12px -15px 30px #25104088,
+        inset 3px 3px 12px #f7dfff88 !important;
+}
+
+/* DAY PEARL PLANET */
+
+html[data-moshi-theme="day"]
+#moshi-universe .moshi-moon {
+    background: radial-gradient(
+        circle at 25% 18%,
+        #ffffff,
+        #fffbe1 15%,
+        #ffe7af 32%,
+        #f2c2dc 58%,
+        #c6a6e1 82%,
+        #ad8dcc
+    ) !important;
+
+    box-shadow:
+        0 0 30px #ffffff,
+        0 0 65px #fff3ceaa,
+        0 18px 40px #ae86c655,
+        inset -12px -15px 30px #b28bc344,
+        inset 3px 3px 12px #ffffffaa !important;
+}
+
+/* PLANET TEXTURE */
+
+#moshi-universe .moshi-moon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 20%,
+            #ffffff88,
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 70% 30%,
+            #ffffff22 0 8%,
+            transparent 10%
+        ),
+        radial-gradient(
+            ellipse at 30% 70%,
+            #7950aa33 0 10%,
+            transparent 13%
+        ),
+        radial-gradient(
+            ellipse at 75% 65%,
+            #7950aa22 0 7%,
+            transparent 10%
+        ) !important;
+
+    opacity: .8 !important;
+    pointer-events: none;
+}
+
+/* PLANET RING */
+
+#moshi-universe .moshi-moon::after {
+    content: "";
+    position: absolute;
+    inset: 34% -28%;
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    pointer-events: none;
+}
+
+html:not([data-moshi-theme="day"])
+#moshi-universe .moshi-moon::after {
+    border: 6px solid #e1adffcc;
+    border-top-color: #d19aff55;
+    border-bottom-color: #f4caff;
+
+    box-shadow:
+        0 0 10px #f5d6ff,
+        0 0 20px #d49bff,
+        0 0 35px #b66df6;
+}
+
+html[data-moshi-theme="day"]
+#moshi-universe .moshi-moon::after {
+    border: 6px solid #ffffffee;
+    border-top-color: #ffffff66;
+    border-bottom-color: #ffffff;
+
+    box-shadow:
+        0 0 10px #ffffff,
+        0 0 20px #fff5d7,
+        0 0 35px #ffffff88;
+}
+
+#moshi-universe .moshi-moon-text {
+    position: relative;
+    z-index: 3;
+    color: var(--v4-text) !important;
+}
+
+/* ==========================================
+   GLASS BUBBLES — ALL 13 CATEGORIES
+========================================== */
+
+#moshi-universe .moshi-planet {
+    z-index: 4;
+}
+
+#moshi-universe .v4-orb {
+    position: relative !important;
+    display: grid !important;
+    place-items: center;
+    width: 90% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    margin: 0 auto !important;
+    border-radius: 50%;
+
+    transition:
+        scale .35s,
+        box-shadow .35s,
+        background .35s;
+}
+
+/* NIGHT CRYSTAL GLASS */
+
+html:not([data-moshi-theme="day"])
+#moshi-universe .v4-orb {
+    border: 1px solid #e5bfff99 !important;
+
+    background: radial-gradient(
+        circle at 25% 18%,
+        #f7ddff77,
+        #c79aed33 30%,
+        #9765ce15 60%,
+        #b98be844 85%,
+        #edc5ff88
+    ) !important;
+
+    box-shadow:
+        inset 0 0 18px #e7bfff55,
+        inset -5px -7px 18px #9563cb55,
+        inset 3px 3px 8px #ffffff44,
+        0 0 18px #d2a0f655,
+        0 10px 25px #100a2c66 !important;
+}
+
+/* DAY PEARL GLASS */
+
+html[data-moshi-theme="day"]
+#moshi-universe .v4-orb {
+    border: 1px solid #ffffff !important;
+
+    background: radial-gradient(
+        circle at 25% 18%,
+        #ffffffee,
+        #ffffff66 35%,
+        #e4c9f133 65%,
+        #c5a7e155 85%,
+        #ffffffdd
+    ) !important;
+
+    box-shadow:
+        inset 0 0 18px #ffffffdd,
+        inset -5px -7px 15px #b69bd233,
+        0 10px 25px #9874b544,
+        0 0 18px #ffffffaa !important;
+}
+
+/* GLASS REFLECTION */
+
+#moshi-universe .v4-orb::before {
+    content: "";
+    position: absolute;
+    top: 8%;
+    left: 15%;
+    width: 32%;
+    height: 12%;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffffdd,
+        transparent
+    );
+
+    transform: rotate(-30deg);
+    pointer-events: none;
+}
+
+/* ORIGINAL PNG */
+
+#moshi-universe .v4-orb img {
+    position: relative !important;
+    z-index: 2;
+    width: 86% !important;
+    height: 86% !important;
+    object-fit: contain !important;
+
+    filter:
+        drop-shadow(
+            0 8px 8px var(--v4-shadow)
+        ) !important;
+}
+
+#moshi-universe .moshi-planet:hover .v4-orb {
+    scale: 1.1;
+
+    box-shadow:
+        inset 0 0 20px var(--v4-highlight),
+        0 0 25px var(--v4-edge),
+        0 0 45px var(--v4-glow),
+        0 12px 30px var(--v4-shadow) !important;
+}
+
+#moshi-universe .moshi-planet-label {
+    color: var(--v4-text) !important;
+    font-weight: 500 !important;
+    text-shadow: 0 2px 5px var(--v4-shadow) !important;
+}
+
+/* EXPLORE BUTTON */
+
+#moshi-universe .moshi-explore {
+    position: relative;
+    z-index: 5;
+    margin-top: 12px !important;
+    margin-bottom: 0 !important;
+
+    border: 1px solid var(--v4-edge) !important;
+    color: var(--v4-text) !important;
+    background: var(--v4-glass) !important;
+
+    box-shadow:
+        0 0 20px var(--v4-glow),
+        inset 0 1px 0 #ffffff33 !important;
+
+    backdrop-filter: blur(12px);
+}
+
+html[data-moshi-theme="day"]
+#moshi-universe .moshi-explore {
+    background: linear-gradient(
+        120deg,
+        #fff7e9,
+        #e3c8f1
+    ) !important;
+}
+
+/* ==========================================
+   PRODUCT SECTION
+========================================== */
+
+#moshi-products {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 15px 4% 65px !important;
+}
+
+#moshi-products .mp-container {
+    width: 100% !important;
+    max-width: 1600px !important;
+    margin: auto !important;
+}
+
+#moshi-products .mp-heading {
+    display: none !important;
+}
+
+#moshi-products .mp-filters {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 8px 2px 15px !important;
+    margin: 0 auto 20px !important;
+    scrollbar-width: thin;
+}
+
+#moshi-products .mp-filter {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 10px 18px !important;
+    font-size: 12px !important;
+}
+
+#moshi-products .mp-toolbar {
+    margin-bottom: 20px !important;
+    padding-bottom: 15px !important;
+}
+
+#moshi-products .mp-grid {
+    display: grid !important;
+    grid-template-columns:
+        repeat(4,minmax(0,1fr)) !important;
+    gap: 20px !important;
+}
+
+#moshi-products .mp-grid[hidden] {
+    display: none !important;
+}
+
+#moshi-products .mp-card {
+    min-width: 0 !important;
+    padding: 12px !important;
+    border-radius: 20px !important;
+}
+
+#moshi-products .mp-image-wrap {
+    aspect-ratio: 1 !important;
+    border-radius: 13px !important;
+}
+
+#moshi-products .mp-image-wrap img {
+    object-fit: contain !important;
+}
+
+#moshi-products .mp-info {
+    padding: 14px 5px 5px !important;
+}
+
+#moshi-products .mp-name {
+    font-size: 15px !important;
+    margin-bottom: 12px !important;
+}
+
+/* NIGHT PRODUCTS */
+
+html:not([data-moshi-theme="day"])
+#moshi-products {
+    background:
+        radial-gradient(
+            ellipse at 10% 20%,
+            #55318044,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 90% 70%,
+            #643d9344,
+            transparent 50%
+        ),
+        linear-gradient(
+            180deg,
+            #090715,
+            #191027,
+            #090715
+        ) !important;
+}
+
+html:not([data-moshi-theme="day"])
+#moshi-products .mp-card {
+    border: 1px solid #c69ce944 !important;
+
+    background: linear-gradient(
+        145deg,
+        #38264b,
+        #21162f 65%,
+        #191124
+    ) !important;
+
+    box-shadow:
+        inset 0 1px 0 #ffffff15,
+        0 8px 25px #08051166 !important;
+}
+
+html:not([data-moshi-theme="day"])
+#moshi-products .mp-card:hover {
+    border-color: #d5a3ff99 !important;
+
+    box-shadow:
+        0 0 25px #b579ed44,
+        0 12px 30px #08051188 !important;
+}
+
+/* DAY PRODUCTS */
+
+html[data-moshi-theme="day"]
+#moshi-products {
+    --p-bg: #f5eafa;
+    --p-text: #654b78;
+    --p-muted: #80648f;
+    --p-card: #ffffff99;
+    --p-line: #bba0d044;
+    --p-accent: #a17fc4;
+    --p-accent-text: #ffffff;
+    --p-glow: #b99bd533;
+
+    background:
+        radial-gradient(
+            ellipse at 95% 20%,
+            #fff5cf88,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at 0% 55%,
+            #d6e8fa88,
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #f5eafa,
+            #fbe7ef 55%,
+            #eee3f7
+        ) !important;
+}
+
+html[data-moshi-theme="day"]
+#moshi-products .mp-card {
+    border: 1px solid #ffffff !important;
+
+    background: linear-gradient(
+        145deg,
+        #ffffffdd,
+        #f8effc99
+    ) !important;
+
+    box-shadow:
+        0 8px 25px #a78bc333,
+        inset 0 1px 0 #ffffff !important;
+}
+
+html[data-moshi-theme="day"]
+#moshi-products .mp-card:hover {
+    box-shadow:
+        0 12px 30px #b092ca44,
+        0 0 20px #ffffff88 !important;
+}
+
+html[data-moshi-theme="day"]
+#moshi-products .mp-filter {
+    background: #ffffff88 !important;
+    border: 1px solid #ffffff !important;
+    color: #70517e !important;
+}
+
+html[data-moshi-theme="day"]
+#moshi-products .mp-filter.active,
+
+html[data-moshi-theme="day"]
+#moshi-products .mp-filter.is-active,
+
+html[data-moshi-theme="day"]
+#moshi-products .mp-filter[aria-pressed="true"] {
+    background: linear-gradient(
+        135deg,
+        #9672b9,
+        #b99bd5
+    ) !important;
+
+    color: #ffffff !important;
+}
+
+html[data-moshi-theme="day"]
+#moshi-products .mp-heart {
+    background: #ffffffee !important;
+    box-shadow: 0 3px 12px #b99bd533;
+}
+
+/* ==========================================
+   ABOUT US
+========================================== */
+
+#moshi-about {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 70px 5% !important;
+}
+
+html:not([data-moshi-theme="day"])
+#moshi-about {
+    background:
+        radial-gradient(
+            ellipse at 75% 55%,
+            #7645a555,
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #090715,
+            #20152f,
+            #090715
+        ) !important;
+}
+
+html[data-moshi-theme="day"]
+#moshi-about {
+    background:
+        radial-gradient(
+            ellipse at 80% 25%,
+            #fff5cf88,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 10% 80%,
+            #d6e8fa,
+            transparent 60%
+        ),
+        linear-gradient(
+            180deg,
+            #eee3f7,
+            #fbe2e8,
+            #e9dcf6
+        ) !important;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width:1024px) {
+
+    #moshi-universe {
+        padding: 25px 0 30px !important;
+    }
+
+    #moshi-universe .moshi-solar {
+        width: 96% !important;
+        aspect-ratio: 1.25 !important;
+    }
+
+    #moshi-products .mp-grid {
+        grid-template-columns:
+            repeat(3,minmax(0,1fr)) !important;
+        gap: 14px !important;
+    }
+
+    .v4-cloud,
+    .v4-crystal,
+    .v4-side-planet {
+        scale: .8;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width:600px) {
+
+    #moshi-universe {
+        padding: 20px 0 30px !important;
+    }
+
+    #moshi-universe .moshi-heading {
+        padding: 30px 10px 20px !important;
+    }
+
+    #moshi-universe .moshi-heading h1 {
+        font-size: clamp(28px,8vw,42px) !important;
+        letter-spacing: -1px !important;
+    }
+
+    #moshi-universe .moshi-heading p {
+        font-size: 12px !important;
+    }
+
+    #moshi-universe .moshi-solar {
+        width: 94% !important;
+        aspect-ratio: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 15px auto !important;
+    }
+
+    #moshi-universe .v4-orb {
+        max-width: 90px;
+    }
+
+    #moshi-universe .moshi-moon::after {
+        border-width: 3px !important;
+    }
+
+    .v4-cloud {
+        scale: .55;
+    }
+
+    .v4-crystal,
+    .v4-side-planet {
+        scale: .5;
+        opacity: .65;
+    }
+
+    .v4-rainbow,
+    .v4-galaxy {
+        opacity: .45;
+    }
+
+    .v4-sun {
+        top: 2%;
+        right: 4%;
+        opacity: .75;
+    }
+
+    #moshi-products {
+        padding: 15px 4% 45px !important;
+    }
+
+    #moshi-products .mp-filters {
+        gap: 7px !important;
+        margin-bottom: 15px !important;
+    }
+
+    #moshi-products .mp-filter {
+        padding: 9px 14px !important;
+        font-size: 11px !important;
+    }
+
+    #moshi-products .mp-grid {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr)) !important;
+        gap: 10px !important;
+    }
+
+    #moshi-products .mp-card {
+        padding: 7px !important;
+        border-radius: 15px !important;
+    }
+
+    #moshi-products .mp-name {
+        font-size: 12px !important;
+    }
+
+    #moshi-about {
+        padding: 45px 5% !important;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    #moshi-universe .v4-sky * {
+        animation: none !important;
+    }
+}
+
+
+/* REMOVE DOUBLE EXPLORE BORDER */
+
+#moshi-universe :has(.moshi-explore):not(#moshi-universe):not(:has(.moshi-solar)):not(:has(.moshi-planet)):not(:has(.moshi-heading)) {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+}
+
+#moshi-universe :has(> .moshi-explore)::before,
+#moshi-universe :has(> .moshi-explore)::after,
+#moshi-universe .moshi-explore::before,
+#moshi-universe .moshi-explore::after {
+    display: none !important;
+    content: none !important;
+}
+
+#moshi-universe .moshi-explore {
+    border: 1px solid var(--dream-button-border) !important;
+    border-radius: 100px !important;
+    background: var(--dream-button-bg) !important;
+    color: var(--dream-button-text) !important;
+    box-shadow: none !important;
+    outline: none !important;
+    padding: 12px 24px !important;
+    width: fit-content !important;
+    margin: 12px auto !important;
+}
+
+
+#moshi-universe {
+    --ink: #f9f2ff;
+    --muted: #d5bce8;
+    --orbit: rgba(111,151,235,.48);
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 30%,#53305f66,transparent 55%),
+        radial-gradient(ellipse at 25% 90%,#48275888,transparent 60%),
+        #090715;
+    color: var(--ink);
+    font-family: 'Noto Sans Thai',sans-serif;
+    transition: background .8s,color .8s;
+}
+
+#moshi-universe * {
+    box-sizing: border-box;
+}
+
+/* DAY MODE */
+
+#moshi-universe.is-day {
+    --ink: #493052;
+    --muted: #795c88;
+    --orbit: #a78ac577;
+    background:
+        radial-gradient(ellipse at 80% 20%,#fff1d5,transparent 45%),
+        linear-gradient(145deg,#eee2f6,#d8c6ed,#f7e5ed);
+}
+
+/* STARS */
+
+#moshi-universe .moshi-stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#moshi-universe .moshi-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #f7e5ff;
+    box-shadow: 0 0 5px #e5c5ff;
+    animation: moshiTwinkle 4s infinite alternate;
+}
+
+@keyframes moshiTwinkle {
+    from { opacity: .15; }
+    to { opacity: .9; }
+}
+
+#moshi-universe.is-day .moshi-stars {
+    opacity: .18;
+}
+
+/* HEADING */
+
+#moshi-universe .moshi-heading {
+    position: relative;
+    z-index: 3;
+    padding: 45px 24px 0;
+    text-align: center;
+}
+
+#moshi-universe .moshi-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+#moshi-universe .moshi-heading h1 {
+    margin: 0;
+    color: var(--ink);
+    font-family: Georgia,serif;
+    font-size: clamp(42px,6vw,85px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+}
+
+#moshi-universe .moshi-tagline {
+    margin: 15px 0 0;
+    color: var(--muted);
+    font-family: Georgia,serif;
+    font-size: clamp(16px,2.5vw,29px);
+    font-style: italic;
+}
+
+#moshi-universe .moshi-description {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 16px 0 0;
+}
+
+/* THEME SWITCH */
+
+#moshi-universe .moshi-theme-switch {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    z-index: 10;
+    display: flex;
+    gap: 4px;
+    padding: 5px;
+    border: 1px solid var(--orbit);
+    border-radius: 40px;
+    background: #b496d214;
+}
+
+#moshi-universe .moshi-theme-switch button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 19px;
+}
+
+#moshi-universe .moshi-theme-switch button.active {
+    background: #dfc5ef;
+    color: #493052;
+}
+
+html.moshi-nav-ready #moshi-universe .moshi-theme-switch {
+    display: none !important;
+}
+
+/* SOLAR SYSTEM */
+
+#moshi-universe .moshi-solar {
+    position: relative;
+    z-index: 2;
+    width: min(1240px,96%);
+    aspect-ratio: 1.4;
+    margin: 0 auto;
+}
+
+/* ORBIT RINGS */
+
+#moshi-universe .moshi-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%) rotate(-24deg);
+    border: 2px solid var(--orbit);
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow:
+        0 0 5px #7799dd44,
+        inset 0 0 5px #7799dd33;
+    opacity: .85;
+}
+
+#moshi-universe .moshi-orbit-1 {
+    width: 32%;
+    height: 32%;
+}
+
+#moshi-universe .moshi-orbit-2 {
+    width: 58%;
+    height: 58%;
+}
+
+#moshi-universe .moshi-orbit-3 {
+    width: 85%;
+    height: 85%;
+}
+
+/* CENTRAL PLANET */
+
+#moshi-universe .moshi-moon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 17%;
+    aspect-ratio: 1;
+    transform: translate(-50%,-50%);
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        #f2d8fa,
+        #b18bcf 40%,
+        #65417f 75%,
+        #2b193f
+    );
+
+    box-shadow:
+        0 0 35px #ad77d644,
+        0 0 80px #ad77d633;
+
+    transition: .8s;
+}
+
+#moshi-universe .moshi-moon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    opacity: .25;
+    background:
+        radial-gradient(ellipse at 25% 38%,#69458a44,transparent 17%),
+        radial-gradient(ellipse at 65% 25%,#74508e44,transparent 13%),
+        radial-gradient(ellipse at 68% 70%,#65427f55,transparent 20%),
+        radial-gradient(ellipse at 35% 75%,#f3d7ff33,transparent 18%);
+}
+
+#moshi-universe .moshi-moon-text {
+    position: relative;
+    color: white;
+    font-family: Georgia,serif;
+    font-size: clamp(9px,1.3vw,17px);
+    letter-spacing: 2px;
+    line-height: 1.8;
+    text-shadow: 0 0 12px #ffffff66;
+}
+
+#moshi-universe.is-day .moshi-moon {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fffbe1,
+        #ffe2ae 35%,
+        #e9b4c9 75%,
+        #bc92d4
+    );
+    box-shadow: 0 0 70px #ffe8bd99;
+}
+
+#moshi-universe.is-day .moshi-moon-text {
+    color: #76517e;
+    text-shadow: none;
+}
+
+/* FLOATING PRODUCTS */
+
+#moshi-universe .moshi-planet {
+    position: absolute;
+    width: 11%;
+    transform: translate(-50%,-50%);
+    text-decoration: none !important;
+    text-align: center;
+    color: var(--ink) !important;
+    z-index: 2;
+    cursor: pointer;
+}
+
+#moshi-universe .moshi-planet-image {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: moshiFloat 6s ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+#moshi-universe .moshi-planet img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(var(--scale));
+    filter: drop-shadow(0 12px 15px #0005);
+    transition: transform .35s,filter .35s;
+}
+
+#moshi-universe .moshi-planet:hover {
+    z-index: 5;
+}
+
+#moshi-universe .moshi-planet:hover img {
+    transform: scale(calc(var(--scale) * 1.2));
+    filter: drop-shadow(0 0 20px #d9b5f699);
+}
+
+#moshi-universe .moshi-planet-label {
+    position: relative;
+    display: block;
+    font-size: clamp(10px,1vw,13px);
+    font-weight: 500;
+    line-height: 1.5;
+    margin-top: 12px;
+    color: var(--ink);
+}
+
+@keyframes moshiFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* SHOOTING STARS */
+
+#moshi-universe .moshi-meteor-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#moshi-universe .moshi-meteor {
+    position: absolute;
+    width: var(--length);
+    height: 1.5px;
+    border-radius: 100px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #e0c1ff88 75%,
+        #ffffff
+    );
+    opacity: 0;
+    animation: moshiMeteorFall var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+#moshi-universe .moshi-meteor::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -1px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: white;
+    box-shadow:
+        0 0 5px 2px white,
+        0 0 14px 4px #d5b0ff;
+}
+
+@keyframes moshiMeteorFall {
+    0% {
+        opacity: 0;
+        transform: translate(0,0) rotate(35deg);
+    }
+    3% { opacity: 1; }
+    12% { opacity: .9; }
+    20%,100% {
+        opacity: 0;
+        transform: translate(420px,294px) rotate(35deg);
+    }
+}
+
+#moshi-universe.is-day .moshi-meteor-layer {
+    display: none;
+}
+
+/* LIVING SKY */
+
+#moshi-universe .dream-flight-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#moshi-universe .dream-flyer {
+    position: absolute;
+    left: -160px;
+    top: var(--top);
+    font-size: var(--size);
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 10px #9871be44);
+    animation: dreamFlight var(--speed) linear infinite;
+    animation-delay: var(--delay);
+}
+
+#moshi-universe:not(.is-day) .dream-day {
+    display: none;
+}
+
+#moshi-universe.is-day .dream-night {
+    display: none;
+}
+
+#moshi-universe .dream-cloud {
+    filter: blur(1px);
+}
+
+@keyframes dreamFlight {
+    0% {
+        transform: translate3d(0,0,0);
+        opacity: 0;
+    }
+    5% {
+        opacity: var(--opacity);
+    }
+    25% {
+        transform: translate3d(30vw,-12px,0);
+    }
+    50% {
+        transform: translate3d(60vw,-25px,0);
+    }
+    75% {
+        transform: translate3d(90vw,-12px,0);
+    }
+    95% {
+        opacity: var(--opacity);
+    }
+    100% {
+        transform: translate3d(calc(100vw + 320px),0,0);
+        opacity: 0;
+    }
+}
+
+/* EXPLORE BUTTON */
+
+#moshi-universe .moshi-explore {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 5px 20px 45px;
+}
+
+#moshi-universe .moshi-explore p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#moshi-universe .moshi-explore button {
+    border: 1px solid var(--orbit);
+    border-radius: 50px;
+    background: #b496d21f;
+    color: var(--ink);
+    padding: 14px 26px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+#moshi-universe .moshi-explore button:hover {
+    background: #dfc5ef;
+    color: #493052;
+}
+
+/* TABLET */
+
+@media (min-width:601px) and (max-width:1024px) {
+    #moshi-universe .moshi-solar {
+        aspect-ratio: 1.15;
+    }
+
+    #moshi-universe .moshi-planet {
+        width: 12%;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width:600px) {
+
+    #moshi-universe .moshi-heading {
+        padding-top: 85px;
+    }
+
+    #moshi-universe .moshi-heading h1 {
+        font-size: 44px;
+    }
+
+    #moshi-universe .moshi-eyebrow {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    #moshi-universe .moshi-solar {
+        display: grid;
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        gap: 28px 12px;
+        aspect-ratio: auto;
+        padding: 30px 15px;
+    }
+
+    #moshi-universe .moshi-orbit {
+        display: none;
+    }
+
+    #moshi-universe .moshi-moon {
+        position: relative;
+        grid-column: 1 / -1;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 115px;
+        margin: 0 auto 20px;
+    }
+
+    #moshi-universe .moshi-moon-text {
+        font-size: 12px;
+    }
+
+    #moshi-universe .moshi-planet {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        transform: none;
+        width: 100%;
+    }
+
+    #moshi-universe .moshi-planet-image {
+        width: 80%;
+        margin: auto;
+    }
+
+    #moshi-universe .moshi-planet-label {
+        font-size: 11px;
+    }
+
+    #moshi-universe .dream-flyer {
+        font-size: calc(var(--size) * .65);
+    }
+
+    #moshi-universe .moshi-meteor:nth-child(n+5) {
+        display: none;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion:reduce) {
+    #moshi-universe,
+    #moshi-universe * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #moshi-universe .dream-flight-layer,
+    #moshi-universe .moshi-meteor-layer {
+        display: none;
+    }
+}
+
+
+/* NIGHT MODE — REMOVE OUTER FRAME */
+
+html:not([data-moshi-theme="day"])
+#moshi-universe div.moshi-explore {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 20px 20px !important;
+    margin: 0 auto !important;
+    gap: 16px !important;
+}
+
+/* REMOVE OUTER DECORATION */
+
+html:not([data-moshi-theme="day"])
+#moshi-universe div.moshi-explore::before,
+html:not([data-moshi-theme="day"])
+#moshi-universe div.moshi-explore::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* KEEP ORIGINAL TEXT */
+
+html:not([data-moshi-theme="day"])
+#moshi-universe .moshi-explore p {
+    display: block !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #d5bce8 !important;
+    font-size: 12px !important;
+    margin: 0 !important;
+    text-align: center !important;
+}
+
+/* KEEP ONLY ONE BUTTON BORDER */
+
+html:not([data-moshi-theme="day"])
+#moshi-universe #moshi-explore-all {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: fit-content !important;
+    margin: 0 auto !important;
+    padding: 12px 24px !important;
+
+    background: rgba(255,255,255,.06) !important;
+    border: 1px solid rgba(215,185,250,.45) !important;
+    border-radius: 100px !important;
+
+    color: #ffffff !important;
+    font-size: 12px !important;
+    letter-spacing: 2px !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+html:not([data-moshi-theme="day"])
+#moshi-universe #moshi-explore-all:hover {
+    background: rgba(215,185,250,.2) !important;
+}
+
+
+html[data-moshi-theme="day"]
+#moshi-universe div.moshi-explore {
+    background: none !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html[data-moshi-theme="day"]
+#moshi-universe div.moshi-explore::before,
+html[data-moshi-theme="day"]
+#moshi-universe div.moshi-explore::after {
+    content: none !important;
+    display: none !important;
+}
+
+
+#moshi-products {
+    --p-bg:#090715;
+    --p-text:#f9f2ff;
+    --p-muted:#d5bce8;
+    --p-card:#21182d;
+    --p-line:#b18bcf40;
+    --p-accent:#dfc5ef;
+    --p-accent-text:#493052;
+    --p-glow:#b18bcf33;
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    box-sizing:border-box;
+    width:100%;
+    padding:35px 4% 65px;
+    background:
+        radial-gradient(ellipse at 80% 30%,#53305f66,transparent 55%),
+        radial-gradient(ellipse at 25% 90%,#48275888,transparent 60%),
+        var(--p-bg);
+    color:var(--p-text);
+    font-family:'Noto Sans Thai',Arial,sans-serif;
+    transition:background .8s,color .8s;
+}
+
+html[data-moshi-theme="day"] #moshi-products {
+    --p-bg:#eee2f6;
+    --p-text:#493052;
+    --p-muted:#795c88;
+    --p-card:#ffffff65;
+    --p-line:#a78ac555;
+    --p-accent:#b18bcf;
+    --p-accent-text:#fff;
+    --p-glow:#b18bcf22;
+    background:
+        radial-gradient(ellipse at 80% 20%,#fff1d5,transparent 45%),
+        linear-gradient(145deg,#eee2f6,#d8c6ed,#f7e5ed);
+}
+
+#moshi-products * {
+    box-sizing:border-box;
+}
+
+#moshi-products [hidden] {
+    display:none!important;
+}
+
+#moshi-products .mp-container {
+    position:relative;
+    z-index:2;
+    max-width:1600px;
+    margin:0 auto;
+}
+
+#moshi-products .mp-stars {
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+}
+
+#moshi-products .mp-star {
+    position:absolute;
+    border-radius:50%;
+    background:#f7e5ff;
+    box-shadow:0 0 6px #e5c5ff;
+    animation:mpTwinkle 4s infinite alternate;
+}
+
+@keyframes mpTwinkle {
+    from {opacity:.15}
+    to {opacity:.85}
+}
+
+html[data-moshi-theme="day"] #moshi-products .mp-stars {
+    opacity:.25;
+}
+
+/* CATEGORY FILTERS */
+
+#moshi-products .mp-filters {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:0 auto 35px;
+}
+
+#moshi-products .mp-filter {
+    padding:11px 19px;
+    border:1px solid var(--p-line);
+    border-radius:50px;
+    background:var(--p-card);
+    color:var(--p-muted);
+    font-size:12px;
+    font-weight:400;
+    white-space:nowrap;
+    cursor:pointer;
+    box-shadow:none;
+    transition:.3s;
+}
+
+#moshi-products .mp-filter:hover {
+    border-color:var(--p-accent);
+    color:var(--p-text);
+    transform:translateY(-2px);
+}
+
+#moshi-products .mp-filter.active {
+    background:var(--p-accent);
+    color:var(--p-accent-text);
+    border-color:transparent;
+    box-shadow:0 0 20px var(--p-glow);
+}
+
+/* TOOLBAR */
+
+#moshi-products .mp-toolbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+    padding-bottom:18px;
+    border-bottom:1px solid var(--p-line);
+}
+
+#moshi-products .mp-category-title {
+    color:var(--p-text);
+    font-family:Georgia,serif;
+    font-size:25px;
+    font-weight:500;
+    margin:0;
+}
+
+#moshi-products .mp-count {
+    color:var(--p-muted);
+    font-size:12px;
+    margin-top:6px;
+}
+
+#moshi-products .mp-toolbar-actions {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+#moshi-products .mp-tool-button {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:10px 15px;
+    border:1px solid var(--p-line);
+    border-radius:30px;
+    background:transparent;
+    color:var(--p-text);
+    font-size:12px;
+    cursor:pointer;
+}
+
+#moshi-products .mp-tool-button.active {
+    background:var(--p-accent);
+    color:var(--p-accent-text);
+}
+
+/* PRODUCT GRID */
+
+#moshi-products .mp-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:20px;
+    perspective:1200px;
+}
+
+#moshi-products .mp-card {
+    position:relative;
+    min-width:0;
+    overflow:hidden;
+    padding:12px;
+    border:1px solid var(--p-line);
+    border-radius:22px;
+    background:var(--p-card);
+    transform-style:preserve-3d;
+    transition:transform .25s ease,box-shadow .3s,border-color .3s;
+    animation:mpAppear .5s both;
+}
+
+#moshi-products .mp-card:hover {
+    border-color:var(--p-accent);
+    box-shadow:0 12px 35px var(--p-glow);
+}
+
+@keyframes mpAppear {
+    from {
+        opacity:0;
+        translate:0 12px;
+    }
+    to {
+        opacity:1;
+        translate:0 0;
+    }
+}
+
+/* PRODUCT IMAGE */
+
+#moshi-products .mp-image-wrap {
+    position:relative;
+    width:100%;
+    aspect-ratio:1;
+    overflow:hidden;
+    border-radius:15px;
+    background:#fff;
+}
+
+#moshi-products .mp-image-button {
+    display:block;
+    width:100%;
+    height:100%;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    cursor:zoom-in;
+}
+
+#moshi-products .mp-image-wrap img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transition:transform .5s ease;
+}
+
+#moshi-products .mp-image-wrap:hover img {
+    transform:scale(1.07);
+}
+
+#moshi-products .mp-image-error {
+    display:grid;
+    place-content:center;
+    gap:8px;
+    width:100%;
+    height:100%;
+    padding:15px;
+    background:#eee2f6;
+    color:#795c88;
+    font-size:12px;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+
+/* WISHLIST */
+
+#moshi-products .mp-heart {
+    position:absolute;
+    top:10px;
+    right:10px;
+    z-index:3;
+    display:grid;
+    place-items:center;
+    width:36px;
+    height:36px;
+    padding:0;
+    border:1px solid #e6d6ef;
+    border-radius:50%;
+    background:#ffffffeb;
+    color:#805b9c;
+    cursor:pointer;
+    transition:.25s;
+}
+
+#moshi-products .mp-heart svg {
+    width:18px;
+    height:18px;
+    stroke:currentColor;
+    stroke-width:1.7;
+    fill:none;
+}
+
+#moshi-products .mp-heart.saved {
+    color:#e879a6;
+    border-color:#f4c6d9;
+}
+
+#moshi-products .mp-heart.saved svg {
+    fill:#e879a6;
+}
+
+#moshi-products .mp-heart:hover {
+    transform:scale(1.12);
+}
+
+/* PRODUCT INFORMATION */
+
+#moshi-products .mp-info {
+    padding:16px 5px 5px;
+}
+
+#moshi-products .mp-category {
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:var(--p-muted);
+    margin-bottom:8px;
+}
+
+#moshi-products .mp-name {
+    font-size:14px;
+    font-weight:500;
+    color:var(--p-text);
+    line-height:1.6;
+    margin:0 0 15px;
+}
+
+#moshi-products .mp-detail-button {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:100%;
+    padding:12px 0 3px;
+    border:0;
+    border-top:1px solid var(--p-line);
+    border-radius:0;
+    background:transparent;
+    color:var(--p-muted);
+    font-size:11px;
+    cursor:pointer;
+    text-align:left;
+}
+
+#moshi-products .mp-detail-button:hover {
+    color:var(--p-text);
+}
+
+/* EMPTY STATE */
+
+#moshi-products .mp-empty {
+    padding:65px 20px;
+    text-align:center;
+    border:1px dashed var(--p-line);
+    border-radius:25px;
+    background:var(--p-card);
+}
+
+#moshi-products .mp-empty-icon {
+    font-size:40px;
+    color:var(--p-muted);
+    margin-bottom:15px;
+}
+
+#moshi-products .mp-empty h3 {
+    font-size:20px;
+    color:var(--p-text);
+    margin:0 0 10px;
+}
+
+#moshi-products .mp-empty p {
+    font-size:13px;
+    color:var(--p-muted);
+    margin:0;
+}
+
+/* PRODUCT QUICK VIEW */
+
+#moshi-products .mp-modal {
+    position:fixed;
+    inset:0;
+    z-index:100000;
+    width:100%;
+    height:100%;
+    max-width:none;
+    max-height:none;
+    margin:0;
+    padding:20px;
+    border:0;
+    background:transparent;
+    color:var(--p-text);
+    overflow-y:auto;
+}
+
+#moshi-products .mp-modal[open] {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+#moshi-products .mp-modal::backdrop {
+    background:#090715cc;
+    backdrop-filter:blur(10px);
+}
+
+#moshi-products .mp-modal-content {
+    position:relative;
+    width:min(900px,100%);
+    max-height:90vh;
+    overflow-y:auto;
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    align-items:center;
+    gap:30px;
+    padding:25px;
+    border:1px solid var(--p-line);
+    border-radius:25px;
+    background:var(--p-bg);
+    box-shadow:0 0 70px var(--p-glow);
+}
+
+#moshi-products .mp-modal-close {
+    position:absolute;
+    top:12px;
+    right:12px;
+    z-index:5;
+    width:36px;
+    height:36px;
+    padding:0;
+    border:1px solid var(--p-line);
+    border-radius:50%;
+    background:var(--p-bg);
+    color:var(--p-text);
+    font-size:24px;
+    cursor:pointer;
+}
+
+#moshi-products .mp-modal-image {
+    width:100%;
+    aspect-ratio:1;
+    overflow:hidden;
+    border-radius:18px;
+    background:#fff;
+    cursor:zoom-in;
+}
+
+#moshi-products .mp-modal-image img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    transition:transform .35s;
+}
+
+#moshi-products .mp-modal-image.zoomed {
+    cursor:zoom-out;
+}
+
+#moshi-products .mp-modal-image.zoomed img {
+    transform:scale(1.8);
+}
+
+#moshi-products .mp-modal-info {
+    padding:20px 10px;
+}
+
+#moshi-products .mp-modal-category {
+    font-size:11px;
+    letter-spacing:2px;
+    color:var(--p-muted);
+}
+
+#moshi-products .mp-modal-name {
+    font-family:Georgia,'Noto Sans Thai',serif;
+    font-size:30px;
+    font-weight:500;
+    color:var(--p-text);
+    margin:18px 0;
+}
+
+#moshi-products .mp-modal-description {
+    font-size:13px;
+    line-height:1.9;
+    color:var(--p-muted);
+}
+
+#moshi-products .mp-modal-save {
+    display:block;
+    width:100%;
+    margin-top:25px;
+    padding:14px 20px;
+    border:1px solid var(--p-line);
+    border-radius:50px;
+    background:var(--p-accent);
+    color:var(--p-accent-text);
+    font-size:13px;
+    cursor:pointer;
+}
+
+#moshi-products .mp-zoom-hint {
+    text-align:center;
+    color:var(--p-muted);
+    font-size:11px;
+    margin:12px 0 0;
+}
+
+#moshi-products .mp-source {
+    text-align:center;
+    color:var(--p-muted);
+    font-size:11px;
+    margin:35px 0 0;
+}
+
+#moshi-products .mp-source a {
+    color:var(--p-muted);
+    text-decoration:underline;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1024px) {
+    #moshi-products .mp-grid {
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:16px;
+    }
+}
+
+@media(max-width:600px) {
+    #moshi-products {
+        padding:35px 4%;
+    }
+
+    #moshi-products .mp-filters {
+        justify-content:flex-start;
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        scrollbar-width:none;
+        gap:6px;
+        margin-bottom:25px;
+    }
+
+    #moshi-products .mp-filters::-webkit-scrollbar {
+        display:none;
+    }
+
+    #moshi-products .mp-filter {
+        font-size:10px;
+        padding:8px 12px;
+    }
+
+    #moshi-products .mp-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+
+    #moshi-products .mp-card {
+        padding:7px;
+        border-radius:15px;
+    }
+
+    #moshi-products .mp-image-wrap {
+        border-radius:11px;
+    }
+
+    #moshi-products .mp-heart {
+        width:29px;
+        height:29px;
+        top:6px;
+        right:6px;
+    }
+
+    #moshi-products .mp-heart svg {
+        width:15px;
+        height:15px;
+    }
+
+    #moshi-products .mp-name {
+        font-size:12px;
+    }
+
+    #moshi-products .mp-category {
+        font-size:9px;
+    }
+
+    #moshi-products .mp-category-title {
+        font-size:21px;
+    }
+
+    #moshi-products .mp-modal-content {
+        grid-template-columns:1fr;
+        padding:15px;
+        gap:10px;
+    }
+
+    #moshi-products .mp-modal-name {
+        font-size:23px;
+    }
+
+    #moshi-products .mp-modal-info {
+        padding:5px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #moshi-products,
+    #moshi-products * {
+        animation:none!important;
+        transition:none!important;
+    }
+}
+
+
+/* MOSHI — Subtle Product Hover UX */
+
+#moshi-products .mp-card {
+    transform: none !important;
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease,
+        background-color 220ms ease !important;
+}
+
+#moshi-products .mp-image-wrap img {
+    transition: transform 250ms ease !important;
+}
+
+#moshi-products .mp-detail-button,
+#moshi-products .mp-heart {
+    transition:
+        color 200ms ease,
+        background-color 200ms ease,
+        opacity 200ms ease !important;
+}
+
+/* Desktop Hover */
+@media (hover: hover) and (pointer: fine) {
+
+    #moshi-products .mp-card:hover {
+        transform: translateY(-3px) !important;
+        border-color: #b89ad8 !important;
+        box-shadow: 0 8px 24px rgba(160, 120, 210, 0.12) !important;
+    }
+
+    #moshi-products .mp-card:hover .mp-image-wrap img {
+        transform: scale(1.03) !important;
+    }
+
+    #moshi-products .mp-card:hover .mp-detail-button {
+        color: var(--p-text) !important;
+        opacity: 1;
+    }
+
+    #moshi-products .mp-heart:hover {
+        color: #db77a6 !important;
+        background-color: #fff0f7 !important;
+    }
+}
+
+/* Keyboard Accessibility */
+#moshi-products .mp-card button:focus-visible {
+    outline: 2px solid #b89ad8;
+    outline-offset: 3px;
+}
+
+/* Mobile and Touch Devices */
+@media (hover: none), (pointer: coarse) {
+
+    #moshi-products .mp-card,
+    #moshi-products .mp-card:hover {
+        transform: none !important;
+    }
+
+    #moshi-products .mp-image-wrap img {
+        transform: none !important;
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    #moshi-products .mp-card,
+    #moshi-products .mp-image-wrap img,
+    #moshi-products .mp-detail-button,
+    #moshi-products .mp-heart {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* DREAMVERSE — ABOUT US */
+
+#moshi-about {
+    --about-ink: #f9f2ff;
+    --about-muted: #d5bce8;
+    --about-line: #b18bcf55;
+    --about-glass: #b18bcf0d;
+    --about-glow: #a16bc344;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    min-height: 100vh;
+    padding: 100px 6% 80px;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 45%,
+            #53305f66,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at 15% 90%,
+            #48275888,
+            transparent 60%
+        ),
+        #090715;
+
+    color: var(--about-ink);
+    font-family: 'Noto Sans Thai', Arial, sans-serif;
+    transition: background .8s, color .8s;
+}
+
+#moshi-about * {
+    box-sizing: border-box;
+}
+
+/* DAY MODE */
+
+html[data-moshi-theme="day"] #moshi-about {
+    --about-ink: #493052;
+    --about-muted: #795c88;
+    --about-line: #a78ac577;
+    --about-glass: #ffffff30;
+    --about-glow: #ffe8bd99;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 20%,
+            #fff1d5,
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #eee2f6,
+            #d8c6ed,
+            #f7e5ed
+        );
+}
+
+/* STAR BACKGROUND */
+
+#moshi-about .about-stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#moshi-about .about-star {
+    position: absolute;
+    border-radius: 50%;
+    background: #f7e5ff;
+    box-shadow: 0 0 6px #e5c5ff;
+    animation: aboutTwinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes aboutTwinkle {
+    from { opacity: .15; }
+    to { opacity: .9; }
+}
+
+html[data-moshi-theme="day"]
+#moshi-about .about-stars {
+    opacity: .25;
+}
+
+/* MAIN LAYOUT */
+
+#moshi-about .about-container {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    gap: 70px;
+}
+
+/* SECTION LABEL */
+
+#moshi-about .about-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--about-muted);
+    margin-bottom: 24px;
+}
+
+#moshi-about .about-eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: var(--about-muted);
+}
+
+/* TITLE */
+
+#moshi-about .about-title {
+    margin: 0 0 22px;
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 5vw, 76px);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    color: var(--about-ink);
+}
+
+#moshi-about .about-subtitle {
+    margin: 0 0 32px;
+    font-family: Georgia, serif;
+    font-size: clamp(18px, 2vw, 25px);
+    font-style: italic;
+    color: var(--about-muted);
+}
+
+/* COMPANY INFORMATION */
+
+#moshi-about .about-company {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.9;
+    color: var(--about-ink);
+    margin: 0 0 16px;
+}
+
+#moshi-about .about-description {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--about-muted);
+    margin: 0 0 18px;
+}
+
+/* EXPLORE BUTTON */
+
+#moshi-about .about-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    margin-top: 18px;
+    padding: 15px 25px;
+
+    border: 1px solid var(--about-line);
+    border-radius: 50px;
+    background: var(--about-glass);
+
+    color: var(--about-ink);
+    text-decoration: none !important;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .35s;
+}
+
+#moshi-about .about-button:hover {
+    background: #dfc5ef;
+    color: #493052;
+    box-shadow: 0 0 25px #b18bcf44;
+    transform: translateY(-3px);
+}
+
+/* STORE IMAGE */
+
+#moshi-about .about-visual {
+    position: relative;
+    width: 100%;
+    padding: 40px 0;
+}
+
+/* ORBIT RINGS */
+
+#moshi-about .about-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid var(--about-line);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+#moshi-about .about-orbit-one {
+    width: 110%;
+    height: 95%;
+    transform:
+        translate(-50%, -50%)
+        rotate(-24deg);
+}
+
+#moshi-about .about-orbit-two {
+    width: 115%;
+    height: 75%;
+    transform:
+        translate(-50%, -50%)
+        rotate(24deg);
+}
+
+#moshi-about .about-orbit-three {
+    width: 95%;
+    height: 115%;
+    transform:
+        translate(-50%, -50%)
+        rotate(-35deg);
+}
+
+/* GLASS IMAGE FRAME */
+
+#moshi-about .about-frame {
+    position: relative;
+    z-index: 2;
+
+    padding: 10px;
+    border: 1px solid var(--about-line);
+    border-radius: 26px;
+
+    background: var(--about-glass);
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 60px var(--about-glow),
+        0 20px 60px #00000015;
+
+    animation: aboutFloat 7s ease-in-out infinite;
+}
+
+#moshi-about .about-image-wrap {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+#moshi-about .about-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: transform .6s ease;
+}
+
+#moshi-about .about-frame:hover img {
+    transform: scale(1.04);
+}
+
+#moshi-about .about-image-caption {
+    text-align: center;
+    color: var(--about-muted);
+    font-size: 10px;
+    letter-spacing: 4px;
+    padding: 20px 10px 14px;
+}
+
+@keyframes aboutFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* DECORATIVE SPARKLES */
+
+#moshi-about .about-sparkle {
+    position: absolute;
+    z-index: 3;
+    color: var(--about-muted);
+    pointer-events: none;
+    animation: aboutSparkle 4s ease-in-out infinite;
+}
+
+#moshi-about .about-sparkle-one {
+    top: 5%;
+    right: 4%;
+    font-size: 35px;
+}
+
+#moshi-about .about-sparkle-two {
+    bottom: 8%;
+    left: -3%;
+    font-size: 23px;
+    animation-delay: -2s;
+}
+
+#moshi-about .about-sparkle-three {
+    top: 20%;
+    left: -5%;
+    font-size: 15px;
+    animation-delay: -1s;
+}
+
+@keyframes aboutSparkle {
+    0%, 100% {
+        opacity: .3;
+        transform: scale(.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* BRAND HIGHLIGHTS */
+
+#moshi-about .about-highlights {
+    position: relative;
+    max-width: 1320px;
+    margin: 65px auto 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+#moshi-about .about-highlight {
+    padding: 28px 18px;
+    text-align: center;
+
+    border: 1px solid var(--about-line);
+    border-radius: 20px;
+    background: var(--about-glass);
+
+    transition: .35s;
+}
+
+#moshi-about .about-highlight:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px var(--about-glow);
+}
+
+#moshi-about .about-highlight strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: 500;
+    color: var(--about-ink);
+    margin-bottom: 10px;
+}
+
+#moshi-about .about-highlight span {
+    display: block;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--about-muted);
+}
+
+/* SOURCE */
+
+#moshi-about .about-source {
+    text-align: center;
+    margin: 30px 0 0;
+    font-size: 11px;
+    color: var(--about-muted);
+}
+
+#moshi-about .about-source a {
+    color: var(--about-muted);
+    text-decoration: underline;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    #moshi-about {
+        padding: 80px 5% 60px;
+    }
+
+    #moshi-about .about-container {
+        gap: 35px;
+    }
+
+    #moshi-about .about-title {
+        font-size: 48px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+    #moshi-about {
+        padding: 65px 6% 45px;
+    }
+
+    #moshi-about .about-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    #moshi-about .about-title {
+        font-size: 44px;
+    }
+
+    #moshi-about .about-description {
+        font-size: 13px;
+    }
+
+    #moshi-about .about-visual {
+        padding: 25px 0;
+    }
+
+    #moshi-about .about-highlights {
+        margin-top: 35px;
+        gap: 8px;
+    }
+
+    #moshi-about .about-highlight {
+        padding: 20px 5px;
+        border-radius: 14px;
+    }
+
+    #moshi-about .about-highlight strong {
+        font-size: 21px;
+    }
+
+    #moshi-about .about-highlight span {
+        font-size: 10px;
+    }
+
+    #moshi-about .about-image-caption {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #moshi-about,
+    #moshi-about * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+#moshi-services {
+    --sv-text: #f9f2ff;
+    --sv-muted: #d5bce8;
+    --sv-line: #b18bcf55;
+    --sv-card: #b18bcf12;
+    --sv-accent: #dfc5ef;
+    --sv-glow: #b18bcf30;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    padding: 90px 5% 100px;
+    box-sizing: border-box;
+    color: var(--sv-text);
+    background:
+        radial-gradient(
+            ellipse at 50% 65%,
+            #53305f66,
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #090715,
+            #20152f,
+            #090715
+        );
+    font-family: "Noto Sans Thai", Arial, sans-serif;
+}
+
+html[data-moshi-theme="day"] #moshi-services {
+    --sv-text: #493052;
+    --sv-muted: #795c88;
+    --sv-line: #a78ac566;
+    --sv-card: #ffffff55;
+    --sv-accent: #795c88;
+    --sv-glow: #b18bcf25;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            #fff1d5aa,
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #eee2f6,
+            #f7e5ed,
+            #d8c6ed
+        );
+}
+
+#moshi-services * {
+    box-sizing: border-box;
+}
+
+#moshi-services .sv-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+#moshi-services .sv-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+#moshi-services .sv-eyebrow {
+    color: var(--sv-muted);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+#moshi-services .sv-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(34px, 4.5vw, 62px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--sv-text);
+    margin: 0 0 18px;
+}
+
+#moshi-services .sv-heading p {
+    color: var(--sv-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+#moshi-services .sv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+#moshi-services .sv-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 48px 25px 35px;
+    border: 1px solid var(--sv-line);
+    border-radius: 28px;
+    background: var(--sv-card);
+    backdrop-filter: blur(12px);
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+#moshi-services .sv-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 18px 45px var(--sv-glow);
+    border-color: var(--sv-accent);
+}
+
+#moshi-services .sv-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--sv-line);
+    background: var(--sv-glow);
+    color: var(--sv-accent);
+    animation: svFloat 5s ease-in-out infinite;
+}
+
+#moshi-services .sv-icon::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border: 1px solid var(--sv-line);
+    border-radius: 50%;
+}
+
+#moshi-services .sv-icon svg {
+    width: 43px;
+    height: 43px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#moshi-services .sv-card:nth-child(2) .sv-icon {
+    animation-delay: -1.5s;
+}
+
+#moshi-services .sv-card:nth-child(3) .sv-icon {
+    animation-delay: -3s;
+}
+
+#moshi-services .sv-number {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--sv-muted);
+    margin-bottom: 12px;
+}
+
+#moshi-services .sv-card h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 2.3vw, 31px);
+    font-weight: 400;
+    color: var(--sv-text);
+    margin: 0 0 15px;
+}
+
+#moshi-services .sv-card p {
+    font-size: 13px;
+    color: var(--sv-muted);
+    line-height: 1.9;
+    margin: 0 0 30px;
+    flex-grow: 1;
+}
+
+#moshi-services .sv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 23px;
+    border: 1px solid var(--sv-line);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--sv-accent);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    transition: .3s ease;
+}
+
+#moshi-services .sv-button:hover {
+    background: var(--sv-accent);
+    color: #090715;
+}
+
+html[data-moshi-theme="day"]
+#moshi-services .sv-button:hover {
+    color: #ffffff;
+}
+
+#moshi-services .sv-button:focus-visible {
+    outline: 2px solid var(--sv-accent);
+    outline-offset: 4px;
+}
+
+#moshi-services .sv-orbit {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: 115%;
+    height: 45%;
+    top: 35%;
+    left: -7.5%;
+    border: 1px solid var(--sv-line);
+    border-radius: 50%;
+    transform: rotate(-12deg);
+}
+
+#moshi-services .sv-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#moshi-services .sv-star {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+    animation: svTwinkle 4s ease-in-out infinite;
+}
+
+#moshi-services .sv-notice {
+    margin: 24px auto 0;
+    text-align: center;
+    color: var(--sv-muted);
+    font-size: 13px;
+}
+
+#moshi-services .sv-notice[hidden] {
+    display: none !important;
+}
+
+@keyframes svFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes svTwinkle {
+    0%, 100% {
+        opacity: .2;
+    }
+    50% {
+        opacity: .85;
+    }
+}
+
+@media (max-width: 1024px) {
+    #moshi-services {
+        padding: 70px 4%;
+    }
+
+    #moshi-services .sv-grid {
+        gap: 16px;
+    }
+
+    #moshi-services .sv-card {
+        padding: 35px 18px;
+    }
+}
+
+@media (max-width: 767px) {
+    #moshi-services {
+        padding: 60px 6%;
+    }
+
+    #moshi-services .sv-heading {
+        margin-bottom: 35px;
+    }
+
+    #moshi-services .sv-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    #moshi-services .sv-card {
+        padding: 35px 25px;
+    }
+
+    #moshi-services .sv-icon {
+        width: 85px;
+        height: 85px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #moshi-services *,
+    #moshi-services *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+#moshi-stores {
+    --st-text: #f9f2ff;
+    --st-muted: #d5bce8;
+    --st-line: #b18bcf55;
+    --st-card: #b18bcf12;
+    --st-accent: #dfc5ef;
+    --st-glow: #b18bcf30;
+    --st-selected: #b18bcf25;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    padding: 90px 5% 100px;
+    box-sizing: border-box;
+    color: var(--st-text);
+    background:
+        radial-gradient(
+            ellipse at 75% 50%,
+            #53305f66,
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #090715,
+            #20152f,
+            #090715
+        );
+    font-family: "Noto Sans Thai", Arial, sans-serif;
+}
+
+html[data-moshi-theme="day"] #moshi-stores {
+    --st-text: #493052;
+    --st-muted: #795c88;
+    --st-line: #a78ac566;
+    --st-card: #ffffff55;
+    --st-accent: #795c88;
+    --st-glow: #b18bcf25;
+    --st-selected: #ffffffb0;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 35%,
+            #fff1d5aa,
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #d8c6ed,
+            #f7e5ed,
+            #eee2f6
+        );
+}
+
+#moshi-stores * {
+    box-sizing: border-box;
+}
+
+#moshi-stores .st-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+#moshi-stores .st-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+#moshi-stores .st-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--st-muted);
+    margin-bottom: 20px;
+}
+
+#moshi-stores .st-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--st-text);
+    margin: 0 0 18px;
+}
+
+#moshi-stores .st-heading p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--st-muted);
+    margin: 0;
+}
+
+#moshi-stores .st-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr)
+                           minmax(0, 1.5fr);
+    align-items: stretch;
+    gap: 28px;
+}
+
+#moshi-stores .st-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#moshi-stores .st-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+#moshi-stores .st-list-heading h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    color: var(--st-text);
+    margin: 0;
+}
+
+#moshi-stores .st-count {
+    font-size: 11px;
+    color: var(--st-muted);
+    white-space: nowrap;
+}
+
+#moshi-stores .st-branch {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 18px;
+    width: 100%;
+    padding: 25px 20px;
+    border: 1px solid var(--st-line);
+    border-radius: 22px;
+    background: var(--st-card);
+    color: var(--st-text);
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: .3s ease;
+}
+
+#moshi-stores .st-branch:hover {
+    transform: translateY(-3px);
+    border-color: var(--st-accent);
+    box-shadow: 0 12px 35px var(--st-glow);
+}
+
+#moshi-stores .st-branch.is-active {
+    background: var(--st-selected);
+    border-color: var(--st-accent);
+    box-shadow: 0 8px 30px var(--st-glow);
+}
+
+#moshi-stores .st-branch:focus-visible,
+#moshi-stores a:focus-visible {
+    outline: 2px solid var(--st-accent);
+    outline-offset: 4px;
+}
+
+#moshi-stores .st-pin {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--st-glow);
+    border: 1px solid var(--st-line);
+    color: var(--st-accent);
+}
+
+#moshi-stores .st-pin svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#moshi-stores .st-branch-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#moshi-stores .st-branch-number {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--st-muted);
+    margin-bottom: 8px;
+}
+
+#moshi-stores .st-branch-name {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--st-text);
+    margin-bottom: 7px;
+}
+
+#moshi-stores .st-branch-detail {
+    display: block;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--st-muted);
+}
+
+#moshi-stores .st-arrow {
+    font-size: 20px;
+    color: var(--st-accent);
+}
+
+#moshi-stores .st-map-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--st-line);
+    border-radius: 26px;
+    background: var(--st-card);
+    box-shadow: 0 18px 50px var(--st-glow);
+}
+
+#moshi-stores .st-map-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 19px 23px;
+}
+
+#moshi-stores .st-map-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--st-muted);
+}
+
+#moshi-stores .st-map-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    color: var(--st-muted);
+}
+
+#moshi-stores .st-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--st-accent);
+    box-shadow: 0 0 10px var(--st-accent);
+}
+
+#moshi-stores .st-map-frame {
+    position: relative;
+    flex: 1;
+    min-height: 360px;
+    margin: 0 12px;
+    border-radius: 17px;
+    overflow: hidden;
+    background: #e8e5e9;
+}
+
+#moshi-stores .st-map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    border: 0;
+}
+
+#moshi-stores .st-map-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 24px;
+}
+
+#moshi-stores .st-current-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--st-muted);
+    margin-bottom: 8px;
+}
+
+#moshi-stores .st-current-name {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    line-height: 1.4;
+    color: var(--st-text);
+}
+
+#moshi-stores .st-current-detail {
+    color: var(--st-muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+#moshi-stores .st-directions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border: 1px solid var(--st-accent);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--st-accent);
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    transition: .3s ease;
+}
+
+#moshi-stores .st-directions:hover {
+    background: var(--st-accent);
+    color: #090715;
+}
+
+html[data-moshi-theme="day"]
+#moshi-stores .st-directions:hover {
+    color: #ffffff;
+}
+
+#moshi-stores .st-source {
+    margin-top: 30px;
+    text-align: center;
+    color: var(--st-muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+#moshi-stores .st-source a {
+    color: var(--st-muted);
+    text-decoration: underline;
+}
+
+#moshi-stores .st-stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#moshi-stores .st-star {
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+    animation: stTwinkle 4s ease-in-out infinite;
+}
+
+#moshi-stores .st-orbit {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    width: 120%;
+    height: 55%;
+    left: -10%;
+    top: 25%;
+    border: 1px solid var(--st-line);
+    border-radius: 50%;
+    transform: rotate(-15deg);
+}
+
+@keyframes stTwinkle {
+    0%, 100% { opacity: .2; }
+    50% { opacity: .85; }
+}
+
+@media (max-width: 1024px) {
+    #moshi-stores {
+        padding: 70px 4%;
+    }
+
+    #moshi-stores .st-layout {
+        grid-template-columns: minmax(0, 1fr)
+                               minmax(0, 1.3fr);
+        gap: 18px;
+    }
+
+    #moshi-stores .st-branch {
+        padding: 20px 15px;
+        gap: 12px;
+    }
+
+    #moshi-stores .st-pin {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 767px) {
+    #moshi-stores {
+        padding: 60px 5%;
+    }
+
+    #moshi-stores .st-heading {
+        margin-bottom: 35px;
+    }
+
+    #moshi-stores .st-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #moshi-stores .st-map-frame,
+    #moshi-stores .st-map-frame iframe {
+        min-height: 320px;
+    }
+
+    #moshi-stores .st-map-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #moshi-stores .st-directions {
+        width: 100%;
+    }
+
+    #moshi-stores .st-current-name {
+        font-size: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #moshi-stores * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* DREAMVERSE — CONTACT US */
+
+.elementor-element:has(> .elementor-widget-html #moshi-contact),
+.e-con:has(> .elementor-widget-html #moshi-contact),
+.e-con:has(> .elementor-widget-html > .elementor-widget-container > #moshi-contact) {
+    --ct-ink: #f9f2ff;
+    --ct-muted: #d5bce8;
+    --ct-line: #b18bcf55;
+    --ct-card: #b18bcf12;
+    --ct-input: #b18bcf0d;
+    --ct-button: #dfc5ef;
+    --ct-button-text: #493052;
+
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding: 90px 6% !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 50%,
+            #53305f66,
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 10% 90%,
+            #48275866,
+            transparent 55%
+        ),
+        #090715;
+
+    color: var(--ct-ink);
+    font-family: "Noto Sans Thai", Arial, sans-serif;
+}
+
+/* DAY MODE */
+
+html[data-moshi-theme="day"]
+.elementor-element:has(> .elementor-widget-html #moshi-contact),
+html[data-moshi-theme="day"]
+.e-con:has(> .elementor-widget-html #moshi-contact),
+html[data-moshi-theme="day"]
+.e-con:has(> .elementor-widget-html > .elementor-widget-container > #moshi-contact) {
+    --ct-ink: #493052;
+    --ct-muted: #795c88;
+    --ct-line: #a78ac577;
+    --ct-card: #ffffff45;
+    --ct-input: #ffffff55;
+    --ct-button: #9574b3;
+    --ct-button-text: #ffffff;
+
+    background:
+        radial-gradient(
+            ellipse at 85% 10%,
+            #fff1d5,
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #dce6f5,
+            #eee2f6,
+            #f7e5ed
+        );
+}
+
+/* CONTACT INFORMATION */
+
+#moshi-contact {
+    position: relative;
+    width: 100%;
+    color: var(--ct-ink);
+    scroll-margin-top: 100px;
+}
+
+#moshi-contact * {
+    box-sizing: border-box;
+}
+
+#moshi-contact .ct-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--ct-muted);
+    margin-bottom: 24px;
+}
+
+#moshi-contact h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(42px, 5vw, 76px);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--ct-ink);
+    margin: 0 0 20px;
+}
+
+#moshi-contact .ct-tagline {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--ct-muted);
+    margin-bottom: 30px;
+}
+
+#moshi-contact .ct-description {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ct-muted);
+    max-width: 480px;
+    margin-bottom: 32px;
+}
+
+#moshi-contact .ct-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#moshi-contact .ct-link {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid var(--ct-line);
+    border-radius: 18px;
+    background: var(--ct-card);
+    text-decoration: none;
+    color: var(--ct-ink);
+    transition: .3s ease;
+}
+
+#moshi-contact .ct-link:hover {
+    transform: translateY(-3px);
+    background: var(--ct-input);
+}
+
+#moshi-contact .ct-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--ct-line);
+    border-radius: 50%;
+    background: var(--ct-card);
+}
+
+#moshi-contact .ct-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
+
+#moshi-contact .ct-link strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#moshi-contact .ct-link small {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+    color: var(--ct-muted);
+}
+
+#moshi-contact .ct-arrow {
+    margin-left: auto;
+    font-size: 19px;
+}
+
+#moshi-contact .ct-note {
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--ct-muted);
+    margin-top: 25px;
+}
+
+/* WPFORMS — FORM ID 323 */
+
+#wpforms-323 {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 35px !important;
+    border: 1px solid var(--ct-line);
+    border-radius: 26px;
+    background: var(--ct-card);
+    backdrop-filter: blur(14px);
+    box-sizing: border-box;
+}
+
+#wpforms-323 .wpforms-field {
+    padding: 0 0 23px !important;
+}
+
+#wpforms-323 .wpforms-field-label {
+    color: var(--ct-ink) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    margin-bottom: 10px !important;
+}
+
+#wpforms-323 .wpforms-required-label {
+    color: #d78bb3 !important;
+}
+
+#wpforms-323 input[type="text"],
+#wpforms-323 input[type="email"],
+#wpforms-323 textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: var(--ct-input) !important;
+    border: 1px solid var(--ct-line) !important;
+    border-radius: 12px !important;
+    color: var(--ct-ink) !important;
+    font-size: 14px !important;
+    padding: 14px 16px !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+#wpforms-323 input[type="text"],
+#wpforms-323 input[type="email"] {
+    height: 52px !important;
+}
+
+#wpforms-323 textarea {
+    min-height: 145px !important;
+    resize: vertical;
+}
+
+#wpforms-323 input::placeholder,
+#wpforms-323 textarea::placeholder {
+    color: var(--ct-muted) !important;
+    opacity: .75;
+}
+
+#wpforms-323 input:focus,
+#wpforms-323 textarea:focus {
+    outline: 2px solid var(--ct-line) !important;
+    outline-offset: 2px;
+}
+
+#wpforms-323 .wpforms-submit-container {
+    padding: 0 !important;
+    margin: 5px 0 0 !important;
+}
+
+#wpforms-323 button[type="submit"] {
+    width: 100% !important;
+    height: 52px !important;
+    border: none !important;
+    border-radius: 50px !important;
+    background: var(--ct-button) !important;
+    color: var(--ct-button-text) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 2px;
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+#wpforms-323 button[type="submit"]:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+#wpforms-confirmation-323 {
+    background: var(--ct-card) !important;
+    color: var(--ct-ink) !important;
+    border: 1px solid var(--ct-line) !important;
+    border-radius: 24px !important;
+    padding: 35px !important;
+    text-align: center;
+    line-height: 1.9;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+    .elementor-element:has(> .elementor-widget-html #moshi-contact),
+    .e-con:has(> .elementor-widget-html #moshi-contact),
+    .e-con:has(> .elementor-widget-html > .elementor-widget-container > #moshi-contact) {
+        grid-template-columns: 1fr !important;
+        gap: 35px !important;
+        padding: 60px 5% !important;
+    }
+
+    #moshi-contact h2 {
+        font-size: 44px;
+    }
+
+    #wpforms-323 {
+        padding: 22px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #moshi-contact .ct-link,
+    #wpforms-323 button {
+        transition: none !important;
+    }
+}
+
+
+#moshi-footer {
+    --ft-bg: #090715;
+    --ft-ink: #f9f2ff;
+    --ft-muted: #cbb1df;
+    --ft-line: rgba(177,139,207,.23);
+    --ft-glow: rgba(133,86,169,.20);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 65px 5% 25px;
+    color: var(--ft-ink);
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            var(--ft-glow),
+            transparent 65%
+        ),
+        var(--ft-bg);
+    font-family: "Noto Sans Thai", Arial, sans-serif;
+}
+
+html[data-moshi-theme="day"] #moshi-footer {
+    --ft-bg: #eee2f6;
+    --ft-ink: #493052;
+    --ft-muted: #795c88;
+    --ft-line: rgba(121,92,136,.23);
+    --ft-glow: rgba(255,233,198,.65);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            var(--ft-glow),
+            transparent 70%
+        ),
+        linear-gradient(
+            180deg,
+            #eee2f6,
+            #e6d7ef,
+            #f7e5ed
+        );
+}
+
+#moshi-footer * {
+    box-sizing: border-box;
+}
+
+.e-con:has(#moshi-footer),
+.elementor-widget-html:has(#moshi-footer) {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+}
+
+#moshi-footer .mf-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1450px;
+    margin: 0 auto;
+}
+
+#moshi-footer .mf-stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#moshi-footer .mf-star {
+    position: absolute;
+    background: var(--ft-ink);
+    border-radius: 50%;
+    animation: mfTwinkle 4s infinite alternate;
+}
+
+@keyframes mfTwinkle {
+    from { opacity: .08; }
+    to { opacity: .65; }
+}
+
+#moshi-footer .mf-intro {
+    text-align: center;
+    padding-bottom: 45px;
+}
+
+#moshi-footer .mf-planet {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 25%,
+        #f3dafa,
+        #b18bcf 40%,
+        #76518f 75%,
+        #382347
+    );
+    box-shadow: 0 0 40px #b18bcf55;
+    animation: mfFloat 6s ease-in-out infinite;
+}
+
+#moshi-footer .mf-planet::after {
+    content: "";
+    position: absolute;
+    width: 115px;
+    height: 25px;
+    border: 2px solid #d7b9eb;
+    border-radius: 50%;
+    top: 22px;
+    left: -24px;
+    transform: rotate(-25deg);
+}
+
+html[data-moshi-theme="day"]
+#moshi-footer .mf-planet {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fffbe1,
+        #ffe2ae,
+        #e9b4c9,
+        #bc92d4
+    );
+}
+
+@keyframes mfFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+#moshi-footer .mf-intro h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 400;
+    color: var(--ft-ink);
+    margin: 0 0 14px;
+    line-height: 1.2;
+}
+
+#moshi-footer .mf-intro p {
+    color: var(--ft-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+#moshi-footer .mf-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 45px;
+    border-top: 1px solid var(--ft-line);
+    border-bottom: 1px solid var(--ft-line);
+    padding: 42px 0;
+}
+
+#moshi-footer .mf-brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--ft-ink);
+}
+
+#moshi-footer .mf-brand-sub {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--ft-muted);
+    margin: 6px 0 20px;
+}
+
+#moshi-footer .mf-description {
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--ft-muted);
+    max-width: 280px;
+    margin: 0;
+}
+
+#moshi-footer .mf-column h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ft-ink);
+    margin: 0 0 20px;
+}
+
+#moshi-footer .mf-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+#moshi-footer a {
+    text-decoration: none;
+    font-size: 13px;
+    color: var(--ft-muted);
+    transition: color .25s, transform .25s;
+}
+
+#moshi-footer .mf-links a:hover {
+    color: var(--ft-ink);
+    transform: translateX(4px);
+}
+
+#moshi-footer .mf-official {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    margin-top: 18px;
+    border: 1px solid var(--ft-line);
+    border-radius: 30px;
+}
+
+#moshi-footer .mf-official:hover {
+    background: var(--ft-glow);
+    color: var(--ft-ink);
+}
+
+#moshi-footer .mf-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 0 18px;
+}
+
+#moshi-footer .mf-project {
+    font-size: 11px;
+    color: var(--ft-muted);
+    letter-spacing: 1px;
+}
+
+#moshi-footer .mf-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--ft-line);
+    background: transparent;
+    color: var(--ft-ink);
+    border-radius: 30px;
+    padding: 11px 18px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background .25s;
+}
+
+#moshi-footer .mf-top:hover {
+    background: var(--ft-glow);
+}
+
+#moshi-footer .mf-disclaimer {
+    color: var(--ft-muted);
+    font-size: 11px;
+    line-height: 1.9;
+    text-align: center;
+    margin: 0 auto;
+    max-width: 900px;
+}
+
+#moshi-footer .mf-source {
+    text-align: center;
+    font-size: 10px;
+    color: var(--ft-muted);
+    margin-top: 12px;
+}
+
+#moshi-footer .mf-source a {
+    font-size: 10px;
+    text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+    #moshi-footer .mf-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+}
+
+@media (max-width: 600px) {
+    #moshi-footer {
+        padding: 45px 6% 25px;
+    }
+
+    #moshi-footer .mf-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 20px;
+        padding: 30px 0;
+    }
+
+    #moshi-footer .mf-brand-column,
+    #moshi-footer .mf-official-column {
+        grid-column: 1 / -1;
+    }
+
+    #moshi-footer .mf-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    #moshi-footer .mf-description {
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #moshi-footer .mf-star,
+    #moshi-footer .mf-planet {
+        animation: none;
+    }
+
+    #moshi-footer a {
+        transition: none;
+    }
+}
+
+
+*{box-sizing:border-box}body{font-family:Arial,Tahoma,sans-serif;line-height:1.55;color:#f3e7fa}button,input,textarea{font:inherit}button,a{touch-action:manipulation}img{max-width:100%;display:block}html[data-moshi-theme="day"] body{color:#493052}button{cursor:pointer}a{color:inherit} .portfolio-note{padding:12px;text-align:center;background:#261d39;color:#d8c4eb;font-size:12px;margin:0} html[data-moshi-theme="day"] .portfolio-note{background:#e5d4ef;color:#493052}
+#demo-collections{display:flex;align-items:center;justify-content:space-between;gap:5%;padding:65px 10%;background:#181022;color:#f9f2ff;min-height:450px}.collection-text{flex:1}.collection-text h2{font-family:Georgia,serif;font-size:clamp(32px,5vw,60px);line-height:1.1;margin:0 0 18px}.collection-text p{color:#cbb1df}.collection-text a,.slider-controls button,.demo-contact-card button{border:1px solid #c6a5df;border-radius:99px;text-decoration:none;background:transparent;color:inherit;padding:10px 20px;display:inline-block}.collection-visual{flex:1;display:grid;place-items:center;background:radial-gradient(ellipse,#a26cd988,transparent 68%),#211630;border-radius:28px;min-height:310px}.collection-visual img{width:min(300px,80%)}.slider-controls{display:flex;align-items:center;gap:18px;margin-top:24px}.slider-controls button{padding:4px 16px;font-size:24px}html[data-moshi-theme="day"] #demo-collections{background:#f5eafa;color:#493052}html[data-moshi-theme="day"] .collection-text p{color:#795c88}html[data-moshi-theme="day"] .collection-visual{background:radial-gradient(ellipse,#dcc1eb,transparent 75%),#f8effa}
+.demo-map{height:360px;position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#dacfe8 0 28px,#e8deef 28px 56px);border-radius:16px;color:#493052}.map-road{position:absolute;background:#fff8ff;width:140%;height:30px;left:-20%;top:36%;transform:rotate(-18deg);box-shadow:0 0 0 2px #b9a7ca}.map-road.r2{top:65%;transform:rotate(17deg)}.map-road.r3{top:50%;transform:rotate(85deg)}.map-marker{position:absolute;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#493052;border:2px solid #9472bd;font-weight:bold;transform:translate(-50%,-50%)}.map-marker.active{background:#744aab;color:white;box-shadow:0 0 0 10px #997bbe66}.m1{left:25%;top:28%}.m2{left:55%;top:50%}.m3{left:77%;top:67%}.demo-map small{position:absolute;bottom:8px;left:12px;background:#fff;padding:4px 8px;border-radius:8px}
+.demo-contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;background:#090715;padding:60px 6%;align-items:center}.demo-contact-wrap #moshi-contact{width:100%;margin:0;padding:24px!important}.demo-contact-card{padding:30px;background:#21182d;border-radius:24px;border:1px solid #b18bcf40;color:#f9f2ff}.demo-contact-card label{display:block;margin-bottom:16px}.demo-contact-card input,.demo-contact-card textarea{display:block;width:100%;background:#181022;color:inherit;border:1px solid #b18bcf55;border-radius:12px;padding:12px;margin-top:7px}.demo-contact-card button{background:#dfc5ef;color:#493052;width:100%}html[data-moshi-theme="day"] .demo-contact-wrap{background:#f5eafa}html[data-moshi-theme="day"] .demo-contact-card{background:#f0e1f6;color:#493052}html[data-moshi-theme="day"] .demo-contact-card input,html[data-moshi-theme="day"] .demo-contact-card textarea{background:#fff}
+#moshi-products .mp-image-wrap{background:radial-gradient(ellipse at center,#ae8ec34f,#271b35)}html[data-moshi-theme="day"] #moshi-products .mp-image-wrap{background:radial-gradient(ellipse,#ead9f5,#f7effb)}
+@media(max-width:760px){#demo-collections{flex-direction:column;padding:36px 6%}.collection-text,.collection-visual{width:100%}.demo-contact-wrap{grid-template-columns:1fr;padding:24px 4%}.demo-map{height:260px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
